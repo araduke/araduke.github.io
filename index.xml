@@ -11,8 +11,116 @@
     </image>
     <generator>Hugo -- 0.171.0</generator>
     <language>ja</language>
-    <lastBuildDate>Wed, 02 Sep 2026 00:30:55 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:04:32 +0900</lastBuildDate>
     <atom:link href="https://www.araduke.net/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2026年の下車ランを3年前と比べてみよう</title>
+      <link>https://www.araduke.net/posts/261202/</link>
+      <pubDate>Wed, 02 Dec 2026 00:04:32 +0900</pubDate>
+      <guid>https://www.araduke.net/posts/261202/</guid>
+      <description>&lt;p&gt;この記事は畏れ多くも「大変な途中下車シリーズ Advent Calendar 2026」に参加しています。2日目はニコニコ動画の下車の話です。&lt;/p&gt;
+&lt;div class=&#34;iframe-wrapper&#34; style=&#34;margin: 1rem 0; text-align: center;&#34;&gt;
+    &lt;iframe 
+        src=&#34;https://adventar.org/calendars/13020/embed&#34; 
+        width=&#34;100%&#34; 
+        height=&#34;362&#34; 
+        title=&#34;External Content&#34;
+        style=&#34;border: 0; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);&#34; 
+        allowfullscreen 
+        loading=&#34;lazy&#34;
+        referrerpolicy=&#34;no-referrer-when-downgrade&#34;&gt;
+    &lt;/iframe&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;
+&lt;p&gt;月刊大変な途中下車シリーズランキング（以下、下車ラン）は、ニコニコ動画に投稿された「大変な途中下車シリーズ」タグの付いた作品を月ごとに集計したランキングです。2020年12月号から始まったそれは、これまで2度の代替わりと休止を経つつも2026年12月現在まで投稿が続けられています。&lt;/p&gt;
+&lt;p&gt;本稿は1年間（前年の12月～当年の11月とする）ごとの下車ランの比較として、2022年12月～2023年11月と2025年12月～2026年11月の2期間（以下それぞれ2023年、2026年）を取り上げ、分析のような行為を試みたものとなっています。よろしければご覧ください。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;おことわり&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ランキングは機械的に作られたものです。上位だからすごい・下位だからすごくないといったことを主張するものではありません&lt;/li&gt;
+&lt;li&gt;再生数など各種数値は各ランキング集計時点（主に翌月頭）のものです。集計後に爆伸びしていても分析には出てきません&lt;/li&gt;
+&lt;li&gt;分析にあたり一部データを加工しています&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;比較分析&#34;&gt;比較分析&lt;/h2&gt;
+&lt;p&gt;まずは、2023年と2026年のランキング全体を比べてみます。&lt;/p&gt;
+&lt;p&gt;対象の作品数、すなわち各年に投稿された下車タグ付きの作品は、2023年の665本から2026年の472本へとおよそ3割減少しました。投稿者数も301人から188人と4割近い減少となっています。&lt;/p&gt;
+&lt;p&gt;合計再生数の減少率は作品数のそれを上回っており、1作品あたりの再生数の平均も487.4回から353.1回へ低下しています。一方で再生数の中央値は228回から198回であり、減少は13.2％に留まっています。&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;2023年&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;2026年&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;増減率&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;作品数&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;665&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;472&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;-29.0％&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;投稿者数&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;301&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;188&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;-37.5％&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;再生数 合計&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;324,147&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;166,654&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;-48.6％&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;再生数 平均値&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;487.4&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;353.1&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;-27.6％&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;再生数 中央値&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;228.0&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;198.0&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;-13.2％&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;p&gt;各月のランキング動画で取り上げているスコア上位20作品はどうでしょうか。&lt;/p&gt;
+&lt;p&gt;2026年現在、毎月の投稿数が20本を割る月はまだないため240本同士の比較であるのに対し、1作品あたりの再生数の平均は1,035.3回から568.8回へとおよそ45％減少しています。&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;2023年&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;2026年&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;増減率&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;再生数 合計（各月上位20）&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;248,474&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;136,522&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;-45.1％&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;再生数 平均値（各月上位20）&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;1,035.3&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;568.8&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;-45.1％&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;再生数 中央値（各月上位20）&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;655.0&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;406.5&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;-37.9％&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;また再生数で3,000回というラインを引くと、それを上回った作品は2023年の13本に比べ2026年は2本にまで落ち込んでいます。おおよそ翌月頭時点の再生数のため、もちろん2026年の作品でも現在はこのラインを上回っている作品がいくつかあります。しかしながら2023年は、投稿から集計までの約1か月間で3,000回再生を上回った作品がこれだけあったようです。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>NSや周辺サービスをDockerで構築するときの備忘録</title>
       <link>https://www.araduke.net/posts/251217/</link>
