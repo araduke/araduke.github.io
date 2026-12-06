@@ -2,22 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://www.araduke.net/posts/261206/</loc>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
+  </url><url>
     <loc>https://www.araduke.net/posts/261202/</loc>
     <lastmod>2026-12-02T00:04:32+09:00</lastmod>
   </url><url>
     <loc>https://www.araduke.net/posts/251217/</loc>
     <lastmod>2025-12-26T01:31:53+09:00</lastmod>
   </url><url>
+    <loc>https://www.araduke.net/tags/docker/</loc>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://www.araduke.net/tags/netsimutrans/</loc>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://www.araduke.net/tags/otrp/</loc>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
+  </url><url>
     <loc>https://www.araduke.net/posts/</loc>
-    <lastmod>2026-12-02T00:04:32+09:00</lastmod>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
   </url><url>
-    <loc>https://www.araduke.net/</loc>
-    <lastmod>2026-12-02T00:04:32+09:00</lastmod>
-  </url><url>
-    <loc>https://www.araduke.net/posts/260902/</loc>
-    <lastmod>2026-09-02T00:30:55+09:00</lastmod>
+    <loc>https://www.araduke.net/tags/simutrans/</loc>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
   </url><url>
     <loc>https://www.araduke.net/tags/</loc>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://www.araduke.net/tags/tailscale/</loc>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://www.araduke.net/tags/%E6%8A%80%E8%A1%93/</loc>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://www.araduke.net/</loc>
+    <lastmod>2026-12-06T08:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://www.araduke.net/posts/260902/</loc>
     <lastmod>2026-09-02T00:30:55+09:00</lastmod>
   </url><url>
     <loc>https://www.araduke.net/tags/%E3%81%82%E3%81%A8%E3%81%8C%E3%81%8D/</loc>
@@ -37,21 +58,6 @@
   </url><url>
     <loc>https://www.araduke.net/posts/260228/</loc>
     <lastmod>2026-02-28T14:33:37+09:00</lastmod>
-  </url><url>
-    <loc>https://www.araduke.net/tags/docker/</loc>
-    <lastmod>2025-12-26T01:31:53+09:00</lastmod>
-  </url><url>
-    <loc>https://www.araduke.net/tags/netsimutrans/</loc>
-    <lastmod>2025-12-26T01:31:53+09:00</lastmod>
-  </url><url>
-    <loc>https://www.araduke.net/tags/otrp/</loc>
-    <lastmod>2025-12-26T01:31:53+09:00</lastmod>
-  </url><url>
-    <loc>https://www.araduke.net/tags/simutrans/</loc>
-    <lastmod>2025-12-26T01:31:53+09:00</lastmod>
-  </url><url>
-    <loc>https://www.araduke.net/tags/%E6%8A%80%E8%A1%93/</loc>
-    <lastmod>2025-12-26T01:31:53+09:00</lastmod>
   </url><url>
     <loc>https://www.araduke.net/archives/</loc>
   </url><url>

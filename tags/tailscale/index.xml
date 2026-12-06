@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Tailscale on 漬けなくてもおいしい</title>
+    <link>https://www.araduke.net/tags/tailscale/</link>
+    <description>Recent content in Tailscale on 漬けなくてもおいしい</description>
+    <image>
+      <title>漬けなくてもおいしい</title>
+      <url>https://www.araduke.net/maguro.png</url>
+      <link>https://www.araduke.net/maguro.png</link>
+    </image>
+    <generator>Hugo -- 0.171.1</generator>
+    <language>ja</language>
+    <lastBuildDate>Sun, 06 Dec 2026 08:55:00 +0900</lastBuildDate>
+    <atom:link href="https://www.araduke.net/tags/tailscale/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ポート開放・独自ドメイン・VPNサーバー不要でNetSimutrans（速報版）</title>
+      <link>https://www.araduke.net/posts/261206/</link>
+      <pubDate>Sun, 06 Dec 2026 08:55:00 +0900</pubDate>
+      <guid>https://www.araduke.net/posts/261206/</guid>
+      <description>&lt;p&gt;※ 執筆時間が取れなかったため、現在の版は表題についての速報版とさせてください。後日実際に接続が可能か試した版に更新する予定です。&lt;/p&gt;
+&lt;p&gt;この記事は&lt;a href=&#34;https://adventar.org/calendars/12804&#34;&gt;Simutrans Advent Calendar 2026&lt;/a&gt;に参加しています。6日目です。&lt;/p&gt;
+&lt;div class=&#34;iframe-wrapper&#34; style=&#34;margin: 1rem 0; text-align: center;&#34;&gt;
+    &lt;iframe 
+        src=&#34;https://adventar.org/calendars/12804/embed&#34; 
+        width=&#34;100%&#34; 
+        height=&#34;362&#34; 
+        title=&#34;External Content&#34;
+        style=&#34;border: 0; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);&#34; 
+        allowfullscreen 
+        loading=&#34;lazy&#34;
+        referrerpolicy=&#34;no-referrer-when-downgrade&#34;&gt;
+    &lt;/iframe&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;はじめに&#34;&gt;はじめに&lt;/h2&gt;
+&lt;p&gt;昨年、&lt;a href=&#34;https://www.araduke.net/posts/251217/&#34;&gt;NSや周辺サービスをDockerで構築するときの備忘録&lt;/a&gt;で取り上げたように、NetSimutrans（以下、NS）のサーバーを立てるにはポート開放・VPSやVPNサーバーを借りる・参加者にCloudflareやTailscaleを入れてもらうなど、家の回線の制約があったりお金や手間がかかったりします。……そのはずだったのですが、同記事を公開した少なくとも1か月後、2026年1月26日時点でTailscale Funnelには&lt;a href=&#34;https://tailscale.com/docs/reference/tailscale-cli/funnel&#34;&gt;TCP転送機能が実装されていた&lt;/a&gt;ようなのです。&lt;/p&gt;
+&lt;p&gt;Tailscale Funnelは、Tailscaleネットワーク上にWebサービスを公開することができる機能です。Tailscaleを使っていない人でもアクセスできるのが利点で、前述のようにHTTPだけでなくTCP通信にも対応しているとのことです。&lt;/p&gt;
+&lt;p&gt;これが何を意味しているかというと、サーバーを立てる人はポート開放・VPNサーバー不要で、サーバーに参加する人はTailscaleを入れる必要なくNSができるのです。お金・手間要らずでとてもよいのではないのでしょうか。&lt;/p&gt;
+&lt;p&gt;といってもそんな上手い話がその辺に無防備で転がっているほど現実は甘くなく、Tailscale FunnelはTLS（HTTPS）通信が前提のため、平文のTCPでやり取りするSimutransでは本来使えません。&lt;br&gt;
+そこで、stunnelで平文のTCPをTLSでラップすることでTailscale Funnelに乗せる方法にたどり着きました。&lt;/p&gt;
+&lt;h2 id=&#34;構成&#34;&gt;構成&lt;/h2&gt;
+&lt;p&gt;通信経路は次のとおり。&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Simutransクライアント
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    ↓ 平文TCP
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;127.0.0.1で待ち受けるstunnel
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    ↓ TLS
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Tailscale Funnel
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    ↓ TLSのまま中継
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;サーバー側のtailscaledでTLSを終端
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    ↓ 平文TCP
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;127.0.0.1:13353のSimutransサーバー
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;（以下工事中）&lt;/p&gt;
+&lt;h2 id=&#34;サーバー側の設定&#34;&gt;サーバー側の設定&lt;/h2&gt;
+&lt;p&gt;任意の方法でNSを立て、次のコマンドを打ちます。&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;tailscale funnel --bg --tls-terminated-tcp&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;8443&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  tcp://127.0.0.1:13353
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;--tls-terminated-tcp&lt;/code&gt; オプションで外部ポートの指定をすると、サーバー側はTailscaleがTLSを終端してくれます。&lt;/p&gt;
+&lt;p&gt;Funnelで使える外部ポートは&lt;code&gt;443&lt;/code&gt;、&lt;code&gt;8443&lt;/code&gt;、&lt;code&gt;10000&lt;/code&gt;のいずれかです。&lt;code&gt;--bg&lt;/code&gt;を付けると再起動後も設定が維持されます。&lt;/p&gt;
+&lt;h2 id=&#34;クライアント側の設定&#34;&gt;クライアント側の設定&lt;/h2&gt;
+&lt;p&gt;参加者にはstunnelの実行ファイルと依存するファイル、公開CAの証明書バンドルを配布します。例えば次のようなフォルダー構成になります。&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;SimutransClient\
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;├─ &amp;lt;simutransの実行ファイル&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;├─ start.cmd
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;├─ start.ps1
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;└─ tls\
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;   ├─ stunnel.exe
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;   ├─ stunnel.conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;   └─ ca-bundle.pem
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;stunnelconf&#34;&gt;stunnel.conf&lt;/h3&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-ini&#34; data-lang=&#34;ini&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;[simutrans]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;na&#34;&gt;client&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s&#34;&gt;yes&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;na&#34;&gt;accept&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s&#34;&gt;127.0.0.1:13353&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;na&#34;&gt;connect&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s&#34;&gt;ノード名.tailnet名.ts.net:443&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;na&#34;&gt;verifyChain&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s&#34;&gt;yes&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;na&#34;&gt;CAfile&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s&#34;&gt;tls\ca-bundle.pem&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;na&#34;&gt;checkHost&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s&#34;&gt;ノード名.tailnet名.ts.net&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;na&#34;&gt;sni&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s&#34;&gt;ノード名.tailnet名.ts.net&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;各項目の役割は次のとおり。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
