@@ -1,0 +1,20 @@
+{
+  "input_workbook": "/home/araduke/araduke.github.io/tmp/2026年度.xlsx",
+  "record_counts": {
+    "2023年度": 665,
+    "2026年度": 472
+  },
+  "supplied_exclusion": {
+    "excluded_creator": "Kinoko",
+    "excluded_works": 49,
+    "chat_2023_records": 714,
+    "workbook_2023_records": 665,
+    "chat_2304_records": 101,
+    "workbook_2304_records": 52
+  },
+  "creator_overlap": 81,
+  "aggregate_checks": {
+    "matched": 36,
+    "total": 36
+  }
+}

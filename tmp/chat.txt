@@ -1,0 +1,993 @@
+```python
+import os
+import pandas as pd
+
+files = sorted(os.listdir('.'))
+print("Files:", files)
+
+# Inspect 2026年度_集計.csv and a couple of monthly csvs
+for fname in ['2026年度_集計.csv', '2026年度_2212.csv', '2026年度_2512.csv']:
+    if fname in files:
+        print(f"\n--- {fname} ---")
+        try:
+            with open(fname, 'r', encoding='utf-8') as f:
+                for _ in range(15):
+                    line = f.readline()
+                    if not line: break
+                    print(line.strip())
+        except UnicodeDecodeError:
+            with open(fname, 'r', encoding='cp932', errors='replace') as f:
+                for _ in range(15):
+                    line = f.readline()
+                    if not line: break
+                    print(line.strip())
+
+
+```
+
+```text
+Files: ['2026年度_2212.csv', '2026年度_2301.csv', '2026年度_2302.csv', '2026年度_2303.csv', '2026年度_2304.csv', '2026年度_2305.csv', '2026年度_2306.csv', '2026年度_2307.csv', '2026年度_2308.csv', '2026年度_2309.csv', '2026年度_2310.csv', '2026年度_2311.csv', '2026年度_2512.csv', '2026年度_2601.csv', '2026年度_2602.csv', '2026年度_2603.csv', '2026年度_2604.csv', '2026年度_2605.csv', '2026年度_2606.csv', '2026年度_2607.csv', '2026年度_2608.csv', '2026年度_2609.csv', '2026年度_2610.csv', '2026年度_2611.csv', '2026年度_集計.csv']
+
+--- 2026年度_集計.csv ---
+,2512,2601,2602,2603,2604,2605,2606,2607,2608,2609,2610,2611
+作品数,38,38,38,38,39,39,43,48,37,37,53,24
+再生数合計,9266,17644,9337,14495,18963,9082,10414,18876,13426,18235,19422,7494
+再生数中央値,142.5,332,171.5,227.5,272,136,168,239,152,198,228,150
+上位20再生数合計,7684,14165,7011,12159,15881,7540,7897,14936,11554,16329,14121,7245
+上位20再生数中央値,306.5,518,253,404.5,729,232.5,336,430,342.5,590.5,665.5,259
+
+--- 2026年度_2212.csv ---
+sm41507641,1,3685,65,34,131,11990,桂Trick,2022年12月16日 18：30：00,乗り物,won(*3*)chu_kissme!\n大変な途中下車シリーズ\n桜trick\n鉄trick\n阪急madリンク\n阪急京都線\n音mad,82081834,Rokkan,1:34
+sm41570066,2,1993,292,37,88,8361,西武合作 - Seibu Collaboration -,2022年12月28日 22：00：00,乗り物,バステイシリーズ\n大変な西武線シリーズ\n大変な途中下車シリーズ\n西武バス\n西武鉄道\n鉄道\n鉄道会社合作リンク\n鉄道合作MADリンク\n音MAD,35204754,こてゆび,16:34
+sm41551863,3,1613,13,32,102,8325,yo-kai chiba disco,2022年12月25日 02：55：00,旅行・アウトドア,255系\nyo-kai_disco\nyo-kai_train\n大変な途中下車シリーズ\n大変ネタが多い途中下車シリーズ\n成田線の人\n投稿15周年\n総武本線\n自称初投稿兄貴\n音mad,521481,弧光灯,1:22
+sm41516623,4,1544,18,18,65,5710,サヨナラ＊ジュントッキュウ,2022年12月17日 10：43：02,乗り物,サヨナラ*ヘヴン\n大変な途中下車シリーズ\n準特急madリンク\n阪急madリンク\n音MAD,82081834,Rokkan,2:12
+sm41505715,5,1005,14,18,71,5467,リバースシブヤリギー,2022年12月14日 20：04：02,乗り物,トーエキオリカエシー\nリバースイデオロギー\n大変な途中下車シリーズ\n東京メトロ\n東京メトロ1000系\n東方乗車録\n鉄道\n鉄道mad\n鉄道幻想入りシリーズ\n銀座線\n音mad,69216060,そめいん,1:58
+sm41498342,6,1449,14,12,56,4861,乗り乗り賜物,2022年12月12日 20：40：02,,university_schoolシリーズ\nunwelcome_school\nノリノリ〇〇シリーズ\n乗り乗り○○シリーズ\n多摩モノレール\n多摩モノレールMAD\n大変な途中下車シリーズ\n帝京大学\n帝京平成大学のここがすごい\n音MAD,25173214,camelrider,0:56
+sm41582469,7,1330,100,10,58,4787,【交通系】忘年会合作２０２２,2022年12月31日 02：09：02,乗り物,FavOtoMadⅢ\nバステイシリーズ\n交通系忘年会合作\n大変な途中下車シリーズ\n鉄道\n鉄道合作madリンク\n鉄道開業150周年\n音MAD,17612251,しらさわ,14:37
+sm41517244,8,932,10,19,54,4591,いきさきふぁんくらぶ（150周年Ver.）,2022年12月17日 17：00：00,エンターテイメント,いきさきふぁんくらぶ\nいーあるふぁんくらぶ\nいーあるふぁんくらぶmadリンク\n大変な途中下車シリーズ\n私的レールスター\n素材の暴力\n鉄道\n音MAD,12270183,あいうえお,4:06
+sm41514420,9,692,5,12,57,4146,ナガデンレットウセイ,2022年12月16日 20：20：03,エンターテイメント,アルカリレットウセイ\n大変な途中下車シリーズ\n鉄道むすめ\n長野電鉄\n音mad,88132964,ぴーえす,1:35
+sm41482204,10,1064,31,5,50,3838,琵琶湖の水止めたろか合同,2022年12月09日 19：29：02,自然,unwelcome_school\n合作\n大変な途中下車シリーズ\n平和堂\n滋賀県\n琵琶湖の水止めたろか\n琵琶湖美化委員会\n鉄道合作madリンク\n音mad,126857067,近江彼方,2:05
+sm41556322,11,866,6,12,36,3271,浄心を噛む,2022年12月25日 20：30：03,エンターテイメント,名古屋市営地下鉄\n大変な途中下車シリーズ\n秒針を噛む\n鉄道\n音MAD\n鶴舞線,86055495,しんかな,1:54
+sm41451005,12,589,5,12,41,3243,智頭急行にのって,2022年12月02日 10：01：02,乗り物,アルストロメリア(bemani)\nアルストロメリア_(walk_with_you_remix)\nスーパーはくと\nもっと乗車されるべき\n大変な途中下車シリーズ\n智頭急行,81400600,FULL,2:10
+sm41453990,13,634,6,14,37,3189,Good-bye Ōimachi,2022年12月03日 00：14：02,乗り物,Good-bye_Chalon\n大変な途中下車シリーズ\n東急大井町線,121070530,hanasaki,2:10
+sm41515212,14,653,10,10,40,3161,静岡裁判,2022年12月16日 23：04：02,乗り物,JR東海\nJR静岡\nもっと乗車されるべき\n人形裁判\n大変な途中下車シリーズ\n東海道本線\n素材過多\n素材集\n鉄道\n鉄道裁判シリーズ\n飯田線,9810646,しもすがり,4:52
+sm41582276,15,710,19,11,35,3024,年末交通合作2022,2022年12月31日 01：25：02,乗り物,大変な途中下車シリーズ\n年末交通合作\n鉄道合作madリンク\n鉄道開業150周年\n音MAD,65070734,あおらいん,14:33
+
+--- 2026年度_2512.csv ---
+sm45656245,1,1020,7,29,89,6926,泉嵐,2025年12月01日 00：00：00,乗り物,★大変な途中下車シリーズ\n★音MAD\n★春嵐(john)\n★春嵐madリンク\n★泉北高速鉄道,89299753,たもと
+sm45717602,2,990,23,13,58,4558,スカイツリーレモン,2025年12月12日 19：00：00,乗り物,★音MAD\n★鉄道\n★大変な途中下車シリーズ\nブルーハワイレモン\n半蔵門線,17612251,しらさわ
+sm45736666,3,766,5,15,38,3420,行先巡りの眠らない夜,2025年12月17日 19：25：00,エンターテイメント,★大変な途中下車シリーズ\n★私的レールスター\n★音MAD\n★東の国の眠らない夜行\n★東の国の眠らない夜,12270183,あいうえお
+sm45785301,4,706,239,18,34,3360,東方乗車録メドレー2025 ~ Speedy Local and Slowest Express.,2025年12月31日 14：02：04,乗り物,★音MAD\n★大変な途中下車シリーズ\n★東方乗車録メドレー\n東方乗車録\n鉄道合作MADリンク,86473978,Amagasa
+sm45766228,5,344,6,13,41,3049,Osaka echoes,2025年12月26日 01：41：04,乗り物,★音MAD\n★大変な途中下車シリーズ\n★鉄道\n★環状線\nEchoes(ポップン)\n音ゲーMAD,59847113,さくなす
+sm45759555,6,303,10,13,37,2810,Scar in the Hokuriku(上り/三セク),2025年12月31日 00：01：00,乗り物,★大変な途中下車シリーズ\n★scar_in_the_earth\n★えちごトキめき鉄道\n★あいの風とやま鉄道\n★IRいしかわ鉄道\n★ハピラインふくい\nJR西日本\n北陸本線\nscar_in_the_train,24220020,0系統
+sm45731885,7,428,1,9,37,2728,無何有何大雪花,2025年12月16日 02：04：04,旅行・アウトドア,★鉄道\n★音MAD\n★大変な途中下車シリーズ\n冷地の特別急行シリーズ\n東方乗車録\n無何有何雪花\n石北本線,17265616,瀬戸内
+sm45695436,8,335,2,9,37,2636,雲出に舞う華のように,2025年12月05日 17：01：04,乗り物,★大変な途中下車シリーズ\n★月雪に舞う華のように\n★名松線\n★JR東海\n★キハ11\n★鉄路に舞う花のように\n音MAD\n音ゲーMAD\n猫又Master,129966956,すずがおか
+sm45752118,9,376,7,10,33,2531,【E235系1000番台営業開始5周年】Suka Vadis,2025年12月22日 00：11：04,乗り物,★大変な途中下車シリーズ\n★E235系1000番台\n★Quo_Vadis\n★横須賀線\n★総武快速線,121070530,hanasaki
+sm45690068,10,310,0,5,24,1760,ちちぶトリップ,2025年12月03日 20：00：00,旅行・アウトドア,★大変な途中下車シリーズ\n★さよならトリップ\n★西武池袋線\n音ゲーMAD\n音MAD,90284398,にしむさ
+sm45764809,11,210,1,9,20,1660,【私的レールスター】Drizzling Trip,2025年12月25日 19：22：03,乗り物,★大変な途中下車シリーズ\n★私的レールスター\n★音MAD\n海外な途中下車シリーズ\ndrizzling_sun,134003732,彫像
+sm45727932,12,279,1,4,23,1629,NEXT SENSEKI LINE,2025年12月14日 20：23：04,乗り物,★大変な途中下車シリーズ\n★Next_station\n仙石線\nE131系\nNext_infection,48994602,7-2
+sm45777930,13,539,90,3,14,1422,【交通系】忘年会合作2025,2025年12月31日 00：00：00,エンターテイメント,★音MAD\n★大変な途中下車シリーズ\n★内輪ネタ\n★内輪合作\n年忘れ動画\n懲役1時間,72972264,【公式】交通系忘年会合作
+sm45697427,14,165,5,2,13,918,危険な巣鴨【JR巣鴨駅×危険な○○】,2025年12月05日 19：07：03,未設定,★大変な途中下車シリーズ\n★音MAD\n★危険な○○シリーズ\n★山手線\n危険な鉄道シリーズ\n巣鴨駅\n尾久駅の人,135367945,JU03
+sm45766420,15,198,3,1,13,900,松本駅合作 単品,2025年12月26日 04：12：03,乗り物,★鉄道\n★音MAD\n★大変な途中下車シリーズ\n★松本駅,35204754,こてゆび
+
+
+```
+
+```python
+import os
+import pandas as pd
+import numpy as np
+import csv
+
+files_2023 = [f'2026年度_{ym}.csv' for ym in ['2212','2301','2302','2303','2304','2305','2306','2307','2308','2309','2310','2311']]
+files_2026 = [f'2026年度_{ym}.csv' for ym in ['2512','2601','2602','2603','2604','2605','2606','2607','2608','2609','2610','2611']]
+
+def load_period(files, period_name):
+    dfs = []
+    for f in files:
+        ym = f.split('_')[1].split('.')[0]
+        # Read without header, check number of columns
+        df = pd.read_csv(f, header=None, encoding='utf-8')
+        ncols = df.shape[1]
+        if ncols == 14:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name','duration']
+        elif ncols == 13:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name']
+            df['duration'] = np.nan
+        else:
+            print(f"Unexpected cols in {f}: {ncols}")
+        df['ym'] = ym
+        df['period'] = period_name
+        dfs.append(df)
+    return pd.concat(dfs, ignore_index=True)
+
+df23 = load_period(files_2023, '2023')
+df26 = load_period(files_2026, '2026')
+df_all = pd.concat([df23, df26], ignore_index=True)
+
+print("2023 shape:", df23.shape)
+print("2026 shape:", df26.shape)
+print("\n2023 monthly counts:")
+print(df23.groupby('ym').size())
+print("\n2026 monthly counts:")
+print(df26.groupby('ym').size())
+
+# Check missing values and data types
+print("\n2023 nulls:\n", df23.isnull().sum())
+print("\n2026 nulls:\n", df26.isnull().sum())
+
+# Check if 2026年度_集計.csv matches df26
+agg_df = pd.read_csv('2026年度_集計.csv', index_col=0)
+print("\n集計.csv:")
+print(agg_df)
+
+
+```
+
+```text
+2023 shape: (714, 16)
+2026 shape: (472, 16)
+
+2023 monthly counts:
+ym
+2212     79
+2301     59
+2302     64
+2303     86
+2304    101
+2305     41
+2306     44
+2307     66
+2308     52
+2309     35
+2310     66
+2311     21
+dtype: int64
+
+2026 monthly counts:
+ym
+2512    38
+2601    38
+2602    38
+2603    38
+2604    39
+2605    39
+2606    43
+2607    48
+2608    37
+2609    37
+2610    53
+2611    24
+dtype: int64
+
+2023 nulls:
+ video_id       0
+rank           0
+views          0
+comments       0
+mylists        0
+likes          0
+score          0
+title          0
+posted_at      0
+genre        128
+tags           0
+user_id        0
+user_name      0
+duration       0
+ym             0
+period         0
+dtype: int64
+
+2026 nulls:
+ video_id       0
+rank           0
+views          0
+comments       0
+mylists        0
+likes          0
+score          0
+title          0
+posted_at      0
+genre          0
+tags           1
+user_id        0
+user_name      0
+duration     472
+ym             0
+period         0
+dtype: int64
+
+集計.csv:
+              2512   2601    2602     2603   2604    2605   2606   2607     2608     2609     2610  2611
+作品数           38.0     38    38.0     38.0     39    39.0     43     48     37.0     37.0     53.0    24
+再生数合計       9266.0  17644  9337.0  14495.0  18963  9082.0  10414  18876  13426.0  18235.0  19422.0  7494
+再生数中央値       142.5    332   171.5    227.5    272   136.0    168    239    152.0    198.0    228.0   150
+上位20再生数合計   7684.0  14165  7011.0  12159.0  15881  7540.0   7897  14936  11554.0  16329.0  14121.0  7245
+上位20再生数中央値   306.5    518   253.0    404.5    729   232.5    336    430    342.5    590.5    665.5   259
+
+
+```
+
+```python
+import pandas as pd
+import numpy as np
+from sklearn.linear_model import LinearRegression
+
+files_2023 = [f'2026年度_{ym}.csv' for ym in ['2212','2301','2302','2303','2304','2305','2306','2307','2308','2309','2310','2311']]
+files_2026 = [f'2026年度_{ym}.csv' for ym in ['2512','2601','2602','2603','2604','2605','2606','2607','2608','2609','2610','2611']]
+
+def load_period(files, period_name):
+    dfs = []
+    for f in files:
+        ym = f.split('_')[1].split('.')[0]
+        df = pd.read_csv(f, header=None, encoding='utf-8')
+        if df.shape[1] == 14:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name','duration']
+        else:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name']
+            df['duration'] = np.nan
+        df['ym'] = ym
+        df['month'] = int(ym[2:])
+        df['period'] = period_name
+        dfs.append(df)
+    return pd.concat(dfs, ignore_index=True)
+
+df23 = load_period(files_2023, '2023')
+df26 = load_period(files_2026, '2026')
+
+# 1. Check score formula
+for name, d in [('2023', df23), ('2026', df26)]:
+    X = d[['views', 'comments', 'mylists', 'likes']]
+    y = d['score']
+    lr = LinearRegression().fit(X, y)
+    pred = lr.predict(X)
+    max_err = np.max(np.abs(y - pred))
+    print(f"[{name}] Score regression coefs: views={lr.coef_[0]:.4f}, comments={lr.coef_[1]:.4f}, mylists={lr.coef_[2]:.4f}, likes={lr.coef_[3]:.4f}, intercept={lr.intercept_:.4f}, max_err={max_err:.4f}")
+
+# 2. Basic stats comparison
+def summarize(d):
+    return pd.Series({
+        '作品数': len(d),
+        'ユニーク投稿者数': d['user_id'].nunique(),
+        '再生数合計': d['views'].sum(),
+        '再生数平均': d['views'].mean(),
+        '再生数中央値': d['views'].median(),
+        '再生数最大': d['views'].max(),
+        'コメント合計': d['comments'].sum(),
+        'コメント中央値': d['comments'].median(),
+        'マイリス合計': d['mylists'].sum(),
+        'マイリス中央値': d['mylists'].median(),
+        'いいね合計': d['likes'].sum(),
+        'いいね中央値': d['likes'].median(),
+        'スコア合計': d['score'].sum(),
+        'スコア中央値': d['score'].median(),
+        'いいね率(合計ベース)%': d['likes'].sum() / d['views'].sum() * 100,
+        'マイリス率(合計ベース)%': d['mylists'].sum() / d['views'].sum() * 100,
+        'コメント率(合計ベース)%': d['comments'].sum() / d['views'].sum() * 100,
+        'いいね率(中央値)%': (d['likes'] / d['views'].replace(0, np.nan) * 100).median(),
+        'マイリス率(中央値)%': (d['mylists'] / d['views'].replace(0, np.nan) * 100).median(),
+    })
+
+comp = pd.DataFrame({'2023年度': summarize(df23), '2026年度': summarize(df26)})
+comp['増減率(%)'] = (comp['2026年度'] - comp['2023年度']) / comp['2023年度'] * 100
+print("\n--- Overall Comparison ---")
+print(comp.round(2))
+
+# 3. Top 20 per month comparison
+top20_23 = df23[df23['rank'] <= 20]
+top20_26 = df26[df26['rank'] <= 20]
+comp_top20 = pd.DataFrame({'2023年度(月間上位20)': summarize(top20_23), '2026年度(月間上位20)': summarize(top20_26)})
+comp_top20['増減率(%)'] = (comp_top20['2026年度(月間上位20)'] - comp_top20['2023年度(月間上位20)']) / comp_top20['2023年度(月間上位20)'] * 100
+print("\n--- Top 20 Comparison ---")
+print(comp_top20.round(2))
+
+
+```
+
+```text
+Traceback (most recent call last):
+  File "<xbox-string>", line 31, in <module>
+    lr = LinearRegression().fit(X, y)
+  File "base.py", line 1351, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "_base.py", line 578, in fit
+    X, y = self._validate_data(
+  File "base.py", line 650, in _validate_data
+    X, y = check_X_y(X, y, **check_params)
+  File "validation.py", line 1208, in check_X_y
+    y = _check_y(y, multi_output=multi_output, y_numeric=y_numeric, estimator=estimator)
+  File "validation.py", line 1233, in _check_y
+    y = y.astype(np.float64)
+ValueError: could not convert string to float: '9,799'
+
+
+```
+
+```python
+import pandas as pd
+import numpy as np
+from sklearn.linear_model import LinearRegression
+
+files_2023 = [f'2026年度_{ym}.csv' for ym in ['2212','2301','2302','2303','2304','2305','2306','2307','2308','2309','2310','2311']]
+files_2026 = [f'2026年度_{ym}.csv' for ym in ['2512','2601','2602','2603','2604','2605','2606','2607','2608','2609','2610','2611']]
+
+def clean_num(s):
+    return pd.to_numeric(s.astype(str).str.replace(',', ''), errors='coerce')
+
+def load_period(files, period_name):
+    dfs = []
+    for f in files:
+        ym = f.split('_')[1].split('.')[0]
+        df = pd.read_csv(f, header=None, encoding='utf-8')
+        if df.shape[1] == 14:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name','duration']
+        else:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name']
+            df['duration'] = np.nan
+        for col in ['rank','views','comments','mylists','likes','score']:
+            df[col] = clean_num(df[col])
+        df['ym'] = ym
+        df['month'] = int(ym[2:])
+        df['period'] = period_name
+        dfs.append(df)
+    return pd.concat(dfs, ignore_index=True)
+
+df23 = load_period(files_2023, '2023')
+df26 = load_period(files_2026, '2026')
+
+# 1. Check score formula
+for name, d in [('2023', df23), ('2026', df26)]:
+    X = d[['views', 'comments', 'mylists', 'likes']]
+    y = d['score']
+    lr = LinearRegression().fit(X, y)
+    pred = lr.predict(X)
+    max_err = np.max(np.abs(y - pred))
+    print(f"[{name}] Score regression coefs: views={lr.coef_[0]:.4f}, comments={lr.coef_[1]:.4f}, mylists={lr.coef_[2]:.4f}, likes={lr.coef_[3]:.4f}, intercept={lr.intercept_:.4f}, max_err={max_err:.4f}")
+
+# 2. Basic stats comparison
+def summarize(d):
+    return pd.Series({
+        '作品数': len(d),
+        'ユニーク投稿者数': d['user_id'].nunique(),
+        '再生数合計': d['views'].sum(),
+        '再生数平均': d['views'].mean(),
+        '再生数中央値': d['views'].median(),
+        '再生数最大': d['views'].max(),
+        'コメント合計': d['comments'].sum(),
+        'コメント中央値': d['comments'].median(),
+        'マイリス合計': d['mylists'].sum(),
+        'マイリス中央値': d['mylists'].median(),
+        'いいね合計': d['likes'].sum(),
+        'いいね中央値': d['likes'].median(),
+        'スコア合計': d['score'].sum(),
+        'スコア中央値': d['score'].median(),
+        'いいね率(合計ベース)%': d['likes'].sum() / d['views'].sum() * 100,
+        'マイリス率(合計ベース)%': d['mylists'].sum() / d['views'].sum() * 100,
+        'コメント率(合計ベース)%': d['comments'].sum() / d['views'].sum() * 100,
+        'いいね率(中央値)%': (d['likes'] / d['views'].replace(0, np.nan) * 100).median(),
+        'マイリス率(中央値)%': (d['mylists'] / d['views'].replace(0, np.nan) * 100).median(),
+    })
+
+comp = pd.DataFrame({'2023年度': summarize(df23), '2026年度': summarize(df26)})
+comp['増減率(%)'] = (comp['2026年度'] - comp['2023年度']) / comp['2023年度'] * 100
+print("\n--- Overall Comparison ---")
+print(comp.round(2))
+
+# 3. Top 20 per month comparison
+top20_23 = df23[df23['rank'] <= 20]
+top20_26 = df26[df26['rank'] <= 20]
+comp_top20 = pd.DataFrame({'2023年度(月間上位20)': summarize(top20_23), '2026年度(月間上位20)': summarize(top20_26)})
+comp_top20['増減率(%)'] = (comp_top20['2026年度(月間上位20)'] - comp_top20['2023年度(月間上位20)']) / comp_top20['2023年度(月間上位20)'] * 100
+print("\n--- Top 20 Comparison ---")
+print(comp_top20.round(2))
+
+
+```
+
+```text
+[2023] Score regression coefs: views=1.0078, comments=0.4335, mylists=50.0135, likes=49.9943, intercept=-1.4558, max_err=43.5772
+[2026] Score regression coefs: views=1.0058, comments=0.3743, mylists=49.9634, likes=50.0447, intercept=-1.2235, max_err=39.1801
+
+--- Overall Comparison ---
+                   2023年度     2026年度  増減率(%)
+作品数                714.00     472.00  -33.89
+ユニーク投稿者数           302.00     188.00  -37.75
+再生数合計           325577.00  166654.00  -48.81
+再生数平均              455.99     353.08  -22.57
+再生数中央値             209.00     198.00   -5.26
+再生数最大            14775.00    3476.00  -76.47
+コメント合計            7100.00    3119.00  -56.07
+コメント中央値              2.00       2.00    0.00
+マイリス合計            4788.00    2867.00  -40.12
+マイリス中央値              2.00       3.00   50.00
+いいね合計            17487.00   10807.00  -38.20
+いいね中央値               9.00      12.00   33.33
+スコア合計          1443856.00  852288.00  -40.97
+スコア中央値             779.50     907.50   16.42
+いいね率(合計ベース)%         5.37       6.48   20.73
+マイリス率(合計ベース)%        1.47       1.72   16.98
+コメント率(合計ベース)%        2.18       1.87  -14.18
+いいね率(中央値)%           4.24       5.99   41.28
+マイリス率(中央値)%          1.05       1.31   25.70
+
+--- Top 20 Comparison ---
+               2023年度(月間上位20)  2026年度(月間上位20)  増減率(%)
+作品数                    240.00          240.00    0.00
+ユニーク投稿者数               145.00          119.00  -17.93
+再生数合計               248474.00       136522.00  -45.06
+再生数平均                 1035.31          568.84  -45.06
+再生数中央値                 655.00          406.50  -37.94
+再生数最大                14775.00         3476.00  -76.47
+コメント合計                6083.00         2778.00  -54.33
+コメント中央値                  7.00            5.00  -28.57
+マイリス合計                4051.00         2569.00  -36.58
+マイリス中央値                 10.50            7.00  -33.33
+いいね合計                14316.00         9361.00  -34.61
+いいね中央値                  41.00           29.00  -29.27
+スコア合計              1170844.00       734799.00  -37.24
+スコア中央値                3245.50         2230.00  -31.29
+いいね率(合計ベース)%             5.76            6.86   19.01
+マイリス率(合計ベース)%            1.63            1.88   15.42
+コメント率(合計ベース)%            2.45            2.03  -16.88
+いいね率(中央値)%               6.03            7.21   19.48
+マイリス率(中央値)%              1.52            1.71   12.75
+
+
+```
+
+```python
+import pandas as pd
+import numpy as np
+from collections import Counter
+
+files_2023 = [f'2026年度_{ym}.csv' for ym in ['2212','2301','2302','2303','2304','2305','2306','2307','2308','2309','2310','2311']]
+files_2026 = [f'2026年度_{ym}.csv' for ym in ['2512','2601','2602','2603','2604','2605','2606','2607','2608','2609','2610','2611']]
+
+def clean_num(s):
+    return pd.to_numeric(s.astype(str).str.replace(',', ''), errors='coerce')
+
+def load_period(files, period_name):
+    dfs = []
+    for f in files:
+        ym = f.split('_')[1].split('.')[0]
+        df = pd.read_csv(f, header=None, encoding='utf-8')
+        if df.shape[1] == 14:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name','duration']
+        else:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name']
+            df['duration'] = np.nan
+        for col in ['rank','views','comments','mylists','likes','score']:
+            df[col] = clean_num(df[col])
+        df['ym'] = ym
+        df['month'] = int(ym[2:])
+        df['period'] = period_name
+        dfs.append(df)
+    return pd.concat(dfs, ignore_index=True)
+
+df23 = load_period(files_2023, '2023')
+df26 = load_period(files_2026, '2026')
+
+# 1. Monthly trend comparison (ordered Dec -> Nov)
+month_order = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+m23 = df23.groupby('month').agg(作品数_23=('video_id','count'), 再生合計_23=('views','sum'), 再生中央値_23=('views','median')).reindex(month_order)
+m26 = df26.groupby('month').agg(作品数_26=('video_id','count'), 再生合計_26=('views','sum'), 再生中央値_26=('views','median')).reindex(month_order)
+monthly = pd.concat([m23, m26], axis=1)
+print("--- Monthly Comparison ---")
+print(monthly)
+
+# 2. Creator cohort / retention analysis
+u23 = set(df23['user_id'].unique())
+u26 = set(df26['user_id'].unique())
+retained = u23 & u26
+churned = u23 - u26
+new_u = u26 - u23
+print(f"\n--- Creator Dynamics ---")
+print(f"2023 unique creators: {len(u23)}")
+print(f"2026 unique creators: {len(u26)}")
+print(f"Retained (both years): {len(retained)} ({len(retained)/len(u23)*100:.1f}% of 2023, {len(retained)/len(u26)*100:.1f}% of 2026)")
+print(f"Churned (2023 only): {len(churned)} ({len(churned)/len(u23)*100:.1f}% of 2023)")
+print(f"New (2026 only): {len(new_u)} ({len(new_u)/len(u26)*100:.1f}% of 2026)")
+
+# Share of videos and views by retained vs new in 2026
+df26['creator_type'] = df26['user_id'].apply(lambda x: '継続' if x in retained else '新規/復帰')
+print("\n2026 breakdown by creator type:")
+ct26 = df26.groupby('creator_type').agg(
+    投稿者数=('user_id','nunique'),
+    作品数=('video_id','count'),
+    再生数合計=('views','sum'),
+    再生数中央値=('views','median'),
+    上位20入賞数=('rank', lambda s: (s <= 20).sum())
+)
+ct26['作品シェア(%)'] = ct26['作品数'] / len(df26) * 100
+ct26['再生シェア(%)'] = ct26['再生数合計'] / df26['views'].sum() * 100
+print(ct26.round(1))
+
+# Creator concentration (posts per creator, top 10% share)
+for name, d in [('2023', df23), ('2026', df26)]:
+    vc = d.groupby('user_id').size().sort_values(ascending=False)
+    one_hit = (vc == 1).sum() / len(vc) * 100
+    top10_n = max(1, int(len(vc) * 0.1))
+    top10_post_share = vc.iloc[:top10_n].sum() / len(d) * 100
+    vv = d.groupby('user_id')['views'].sum().sort_values(ascending=False)
+    top10_view_share = vv.iloc[:top10_n].sum() / d['views'].sum() * 100
+    print(f"[{name}] 平均投稿数/人: {len(d)/len(vc):.2f}, 1作品のみ投稿者比率: {one_hit:.1f}%, 上位10%投稿者の作品シェア: {top10_post_share:.1f}%, 再生シェア: {top10_view_share:.1f}%")
+
+# 3. View distribution buckets
+bins = [-1, 50, 100, 300, 500, 1000, 3000, 100000]
+labels = ['0-50', '51-100', '101-300', '301-500', '501-1000', '1001-3000', '3001+']
+b23 = pd.cut(df23['views'], bins=bins, labels=labels).value_counts().sort_index()
+b26 = pd.cut(df26['views'], bins=bins, labels=labels).value_counts().sort_index()
+dist = pd.DataFrame({
+    '2023件数': b23, '2023構成比(%)': b23/len(df23)*100,
+    '2026件数': b26, '2026構成比(%)': b26/len(df26)*100
+})
+print("\n--- Views Distribution ---")
+print(dist.round(1))
+
+
+```
+
+```text
+--- Monthly Comparison ---
+       作品数_23  再生合計_23  再生中央値_23  作品数_26  再生合計_26  再生中央値_26
+month                                                      
+12         79    32706     210.0      38     9266     142.5
+1          59    20304     252.0      38    17644     332.0
+2          64    40088     339.5      38     9337     171.5
+3          86    43599     236.5      38    14495     227.5
+4         101    21117      68.0      39    18963     272.0
+5          41    16556     207.0      39     9082     136.0
+6          44    24107     229.0      43    10414     168.0
+7          66    29716     262.0      48    18876     239.0
+8          52    16427     190.5      37    13426     152.0
+9          35    34417     192.0      37    18235     198.0
+10         66    37927     227.0      53    19422     228.0
+11         21     8613     210.0      24     7494     150.0
+
+--- Creator Dynamics ---
+2023 unique creators: 302
+2026 unique creators: 188
+Retained (both years): 81 (26.8% of 2023, 43.1% of 2026)
+Churned (2023 only): 221 (73.2% of 2023)
+New (2026 only): 107 (56.9% of 2026)
+
+2026 breakdown by creator type:
+              投稿者数  作品数  再生数合計  再生数中央値  上位20入賞数  作品シェア(%)  再生シェア(%)
+creator_type                                                       
+新規/復帰          107  254  69161   167.5      104      53.8      41.5
+継続              81  218  97493   283.0      136      46.2      58.5
+[2023] 平均投稿数/人: 2.36, 1作品のみ投稿者比率: 54.0%, 上位10%投稿者の作品シェア: 38.5%, 再生シェア: 52.0%
+[2026] 平均投稿数/人: 2.51, 1作品のみ投稿者比率: 52.1%, 上位10%投稿者の作品シェア: 35.6%, 再生シェア: 44.0%
+
+--- Views Distribution ---
+           2023件数  2023構成比(%)  2026件数  2026構成比(%)
+views                                            
+0-50           69         9.7      23         4.9
+51-100        110        15.4      83        17.6
+101-300       274        38.4     195        41.3
+301-500        93        13.0      75        15.9
+501-1000      104        14.6      61        12.9
+1001-3000      51         7.1      33         7.0
+3001+          13         1.8       2         0.4
+
+
+```
+
+```python
+import pandas as pd
+import numpy as np
+from collections import Counter
+
+files_2023 = [f'2026年度_{ym}.csv' for ym in ['2212','2301','2302','2303','2304','2305','2306','2307','2308','2309','2310','2311']]
+files_2026 = [f'2026年度_{ym}.csv' for ym in ['2512','2601','2602','2603','2604','2605','2606','2607','2608','2609','2610','2611']]
+
+def clean_num(s):
+    return pd.to_numeric(s.astype(str).str.replace(',', ''), errors='coerce')
+
+def load_period(files, period_name):
+    dfs = []
+    for f in files:
+        ym = f.split('_')[1].split('.')[0]
+        df = pd.read_csv(f, header=None, encoding='utf-8')
+        if df.shape[1] == 14:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name','duration']
+        else:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name']
+            df['duration'] = np.nan
+        for col in ['rank','views','comments','mylists','likes','score']:
+            df[col] = clean_num(df[col])
+        df['ym'] = ym
+        df['month'] = int(ym[2:])
+        df['period'] = period_name
+        dfs.append(df)
+    return pd.concat(dfs, ignore_index=True)
+
+df23 = load_period(files_2023, '2023')
+df26 = load_period(files_2026, '2026')
+
+# 1. Check 2304 anomaly and 2311 / 2611 date ranges
+print("--- 2304 top creators ---")
+print(df23[df23['ym']=='2304']['user_name'].value_counts().head(5))
+print("--- 2304 sample low-view titles ---")
+print(df23[df23['ym']=='2304'].tail(10)[['rank','views','title','posted_at','user_name']])
+
+print("\n--- Date ranges for 2311 and 2611 ---")
+for ym, d in [('2311', df23[df23['ym']=='2311']), ('2611', df26[df26['ym']=='2611'])]:
+    print(ym, "min:", d['posted_at'].min(), "max:", d['posted_at'].max(), "count:", len(d))
+
+# 2. Top 5 videos in 2023 and 2026 by views
+print("\n--- Top 5 by Views (2023) ---")
+print(df23.nlargest(5, 'views')[['ym','views','likes','mylists','title','user_name']])
+print("\n--- Top 5 by Views (2026) ---")
+print(df26.nlargest(5, 'views')[['ym','views','likes','mylists','title','user_name']])
+
+# 3. Genre comparison
+print("\n--- Genre Distribution (%) ---")
+g23 = df23['genre'].fillna('未設定').value_counts(normalize=True)*100
+g26 = df26['genre'].fillna('未設定').value_counts(normalize=True)*100
+gdf = pd.DataFrame({'2023(%)': g23, '2026(%)': g26}).fillna(0).sort_values('2026(%)', ascending=False)
+print(gdf.round(1))
+
+# 4. Tag analysis (strip ★ and lowercase for normalization)
+def get_tags(df):
+    c = Counter()
+    for t in df['tags'].dropna():
+        for tag in str(t).split('\n'):
+            tag_clean = tag.strip().lstrip('★').lower()
+            if tag_clean:
+                c[tag_clean] += 1
+    return c
+
+t23 = get_tags(df23)
+t26 = get_tags(df26)
+
+# Normalize by total videos in each period to see share (%)
+all_tags = set(t23.keys()) | set(t26.keys())
+tag_rows = []
+for tag in all_tags:
+    c23 = t23[tag]
+    c26 = t26[tag]
+    if c23 >= 10 or c26 >= 10:
+        p23 = c23 / len(df23) * 100
+        p26 = c26 / len(df26) * 100
+        tag_rows.append({'tag': tag, 'c23': c23, 'p23': p23, 'c26': c26, 'p26': p26, 'diff': p26 - p23})
+
+tag_df = pd.DataFrame(tag_rows)
+print("\n--- Top 15 Tags in 2026 ---")
+print(tag_df.sort_values('c26', ascending=False).head(15).round(1))
+print("\n--- Biggest Risers (Tag Share %) ---")
+print(tag_df.sort_values('diff', ascending=False).head(10).round(1))
+print("\n--- Biggest Fallers (Tag Share %) ---")
+print(tag_df.sort_values('diff', ascending=True).head(10).round(1))
+
+# 5. Collab (合作) ratio
+collab23 = df23['tags'].fillna('').str.contains('合作') | df23['title'].fillna('').str.contains('合作')
+collab26 = df26['tags'].fillna('').str.contains('合作') | df26['title'].fillna('').str.contains('合作')
+print(f"\nCollab videos: 2023 = {collab23.sum()} ({collab23.mean()*100:.1f}%), 2026 = {collab26.sum()} ({collab26.mean()*100:.1f}%)")
+print(f"Collab view share: 2023 = {df23[collab23]['views'].sum()/df23['views'].sum()*100:.1f}%, 2026 = {df26[collab26]['views'].sum()/df26['views'].sum()*100:.1f}%")
+
+
+```
+
+```text
+--- 2304 top creators ---
+user_name
+Kinoko        49
+vvvf319001     3
+ロネ             2
+たもと            2
+(´・ω・`)        2
+Name: count, dtype: int64
+--- 2304 sample low-view titles ---
+     rank  views                             title             posted_at user_name
+379    92     15                             修学院領域  2023年04月19日 18：40：02    Kinoko
+380    93     14                  DARK NEW SEIBIJO  2023年04月19日 18：42：02    Kinoko
+381    94     13  DEAD TSUKISAMU 【月寒中央駅×DEAD ZONE】  2023年04月19日 18：30：04    Kinoko
+382    95     11         TEI TSUBUKU（TEI ZONE×津福駅）  2023年04月19日 23：58：02    Kinoko
+383    96     11            YOUKAI SHIN-OMURA ZONE  2023年04月19日 23：40：02    Kinoko
+384    97     11   -【JA】Ju John - 十条駅 × RED ZONE -  2023年04月19日 22：44：03    Kinoko
+385    98     11               WRIGGLED NIIMI ZONE  2023年04月19日 18：49：02    Kinoko
+386    99     10             YOUKACHIHOMMATSU ZONE  2023年04月19日 20：41：02    Kinoko
+387   100      9                   DARK HONKAWACHI  2023年04月19日 21：38：03    Kinoko
+388   101      8                 YOUKAI SHIMAMATSU  2023年04月19日 18：28：02    Kinoko
+
+--- Date ranges for 2311 and 2611 ---
+2311 min: 2023年11月01日 01：17：02 max: 2023年11月29日 00：16：02 count: 21
+2611 min: 2026年11月01日 16：31：07 max: 2026年11月30日 20：00：00 count: 24
+
+--- Top 5 by Views (2023) ---
+       ym  views  likes  mylists                 title         user_name
+592  2309  14775    849      172  【音MDM天】相方の立ち絵でシコってみた  JR根岸線「関内駅」から徒歩5分
+593  2309   9386    767      241   【音MDM天】JR根岸線「関内駅」から  JR根岸線「関内駅」から徒歩5分
+627  2310   6561    269       96                  S-02              せみすぺ
+138  2302   5687    310      120                   灰色の            szrndi
+202  2303   5160    227       64             きたのだーっ！！！              いずみん
+
+--- Top 5 by Views (2026) ---
+       ym  views  likes  mylists                   title user_name
+114  2603   3476    200       99                      Es    六角軸ドリル
+273  2607   3331    161       46                   駅放送合作      Niko
+358  2609   2854    113       36                Sunlaria        よつ
+38   2601   2642    229       52            三セクでも延伸がしたい！    Rokkan
+153  2604   2519    121        6  「45秒」でわかる幕張メッセの行き方2026        指板
+
+--- Genre Distribution (%) ---
+           2023(%)  2026(%)
+genre                      
+乗り物           58.1     63.1
+未設定           17.9     18.2
+エンターテイメント      8.0      5.1
+その他            2.8      4.2
+音楽・サウンド        3.8      3.6
+旅行・アウトドア       4.3      3.4
+自然             0.3      0.8
+ゲーム            0.0      0.4
+ダンス            0.0      0.4
+社会・政治・時事       4.6      0.4
+例のソレ           0.0      0.2
+スポーツ           0.1      0.0
+
+--- Top 15 Tags in 2026 ---
+           tag  c23  p23  c26  p26  diff
+0  大変な途中下車シリーズ   12  1.7    2  0.4  -1.3
+
+--- Biggest Risers (Tag Share %) ---
+           tag  c23  p23  c26  p26  diff
+0  大変な途中下車シリーズ   12  1.7    2  0.4  -1.3
+
+--- Biggest Fallers (Tag Share %) ---
+           tag  c23  p23  c26  p26  diff
+0  大変な途中下車シリーズ   12  1.7    2  0.4  -1.3
+
+Collab videos: 2023 = 56 (7.8%), 2026 = 54 (11.4%)
+Collab view share: 2023 = 13.1%, 2026 = 14.5%
+
+
+```
+
+```python
+import pandas as pd
+import numpy as np
+from collections import Counter
+
+files_2023 = [f'2026年度_{ym}.csv' for ym in ['2212','2301','2302','2303','2304','2305','2306','2307','2308','2309','2310','2311']]
+files_2026 = [f'2026年度_{ym}.csv' for ym in ['2512','2601','2602','2603','2604','2605','2606','2607','2608','2609','2610','2611']]
+
+def clean_num(s):
+    return pd.to_numeric(s.astype(str).str.replace(',', ''), errors='coerce')
+
+def load_period(files, period_name):
+    dfs = []
+    for f in files:
+        ym = f.split('_')[1].split('.')[0]
+        df = pd.read_csv(f, header=None, encoding='utf-8')
+        if df.shape[1] == 14:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name','duration']
+        else:
+            df.columns = ['video_id','rank','views','comments','mylists','likes','score','title','posted_at','genre','tags','user_id','user_name']
+            df['duration'] = np.nan
+        for col in ['rank','views','comments','mylists','likes','score']:
+            df[col] = clean_num(df[col])
+        df['ym'] = ym
+        df['month'] = int(ym[2:])
+        df['period'] = period_name
+        dfs.append(df)
+    return pd.concat(dfs, ignore_index=True)
+
+df23 = load_period(files_2023, '2023')
+df26 = load_period(files_2026, '2026')
+
+# Tag analysis with literal \n
+def get_tags(df):
+    c = Counter()
+    for t in df['tags'].dropna():
+        # split by actual newline or literal \n
+        parts = str(t).replace('\\n', '\n').split('\n')
+        seen = set()
+        for tag in parts:
+            tag_clean = tag.strip().lstrip('★').lower()
+            if tag_clean and tag_clean not in seen:
+                c[tag_clean] += 1
+                seen.add(tag_clean)
+    return c
+
+t23 = get_tags(df23)
+t26 = get_tags(df26)
+
+all_tags = set(t23.keys()) | set(t26.keys())
+tag_rows = []
+for tag in all_tags:
+    c23 = t23[tag]
+    c26 = t26[tag]
+    if c23 >= 10 or c26 >= 10:
+        p23 = c23 / len(df23) * 100
+        p26 = c26 / len(df26) * 100
+        tag_rows.append({'tag': tag, 'c23': c23, 'p23': p23, 'c26': c26, 'p26': p26, 'diff': p26 - p23})
+
+tag_df = pd.DataFrame(tag_rows)
+print("--- Top 15 Tags in 2026 ---")
+print(tag_df.sort_values('c26', ascending=False).head(15).round(1).to_string(index=False))
+print("\n--- Biggest Risers (Tag Share %) ---")
+print(tag_df.sort_values('diff', ascending=False).head(12).round(1).to_string(index=False))
+print("\n--- Biggest Fallers (Tag Share %) ---")
+print(tag_df.sort_values('diff', ascending=True).head(12).round(1).to_string(index=False))
+
+# Check 2023 without Kinoko's 2304 mass upload (49 videos)
+df23_no_kinoko = df23[~((df23['ym']=='2304') & (df23['user_name']=='Kinoko'))]
+print(f"\n2023 without Kinoko's 2304 49 videos: count={len(df23_no_kinoko)} (vs 2026: {len(df26)}, diff={(len(df26)-len(df23_no_kinoko))/len(df23_no_kinoko)*100:.1f}%)")
+print(f"2023 median views without Kinoko 2304: {df23_no_kinoko['views'].median()} (vs 2026: {df26['views'].median()})")
+print(f"2023 2304 without Kinoko: count={len(df23_no_kinoko[df23_no_kinoko['ym']=='2304'])}, median views={df23_no_kinoko[df23_no_kinoko['ym']=='2304']['views'].median()}")
+
+# Check if any mass uploader exists in 2026
+print("\nTop 5 creators by post count in 2023:")
+print(df23['user_name'].value_counts().head(5))
+print("\nTop 5 creators by post count in 2026:")
+print(df26['user_name'].value_counts().head(5))
+
+
+```
+
+```text
+--- Top 15 Tags in 2026 ---
+              tag  c23   p23  c26  p26  diff
+      大変な途中下車シリーズ  714 100.0  471 99.8  -0.2
+             音mad  464  65.0  425 90.0  25.1
+               鉄道  203  28.4  115 24.4  -4.1
+            鉄道mad  146  20.4  102 21.6   1.2
+           音ゲーmad    1   0.1   45  9.5   9.4
+      海外な途中下車シリーズ   37   5.2   39  8.3   3.1
+       train_zone   36   5.0   27  5.7   0.7
+         red_zone   84  11.8   24  5.1  -6.7
+     大変な途中下車19周年祭    0   0.0   21  4.4   4.4
+     途中下車してないシリーズ   27   3.8   19  4.0   0.2
+            jr東日本   28   3.9   18  3.8  -0.1
+       鉄道合作madリンク   25   3.5   18  3.8   0.3
+red_wingリスペクトシリーズ   70   9.8   17  3.6  -6.2
+             合作単品    4   0.6   17  3.6   3.0
+            東方乗車録   38   5.3   17  3.6  -1.7
+
+--- Biggest Risers (Tag Share %) ---
+          tag  c23  p23  c26  p26  diff
+         音mad  464 65.0  425 90.0  25.1
+       音ゲーmad    1  0.1   45  9.5   9.4
+ 大変な途中下車19周年祭    0  0.0   21  4.4   4.4
+  海外な途中下車シリーズ   37  5.2   39  8.3   3.1
+         合作単品    4  0.6   17  3.6   3.0
+      途中下車古典派    3  0.4   15  3.2   2.8
+鉄道の日記念動画祭2026    0  0.0   13  2.8   2.8
+        鉄道mad  146 20.4  102 21.6   1.2
+        海外mad   10  1.4   12  2.5   1.1
+   ナイト・オブ・ナイツ   10  1.4   10  2.1   0.7
+   train_zone   36  5.0   27  5.7   0.7
+   鉄道合作madリンク   25  3.5   18  3.8   0.3
+
+--- Biggest Fallers (Tag Share %) ---
+              tag  c23  p23  c26  p26  diff
+         red_zone   84 11.8   24  5.1  -6.7
+red_wingリスペクトシリーズ   70  9.8   17  3.6  -6.2
+    鉄道の日記念動画祭2023   31  4.3    0  0.0  -4.3
+               鉄道  203 28.4  115 24.4  -4.1
+     大変な途中下車16周年祭   24  3.4    0  0.0  -3.4
+       もっと乗車されるべき   35  4.9    9  1.9  -3.0
+            東武東上線   15  2.1    1  0.2  -1.9
+            東方乗車録   38  5.3   17  3.6  -1.7
+      36秒で分かるシリーズ   15  2.1    2  0.4  -1.7
+            旅情mad   16  2.2    3  0.6  -1.6
+      大阪な途中下車シリーズ   12  1.7    1  0.2  -1.5
+ unwelcome_school   10  1.4    0  0.0  -1.4
+
+2023 without Kinoko's 2304 49 videos: count=665 (vs 2026: 472, diff=-29.0%)
+2023 median views without Kinoko 2304: 228.0 (vs 2026: 198.0)
+2023 2304 without Kinoko: count=52, median views=223.5
+
+Top 5 creators by post count in 2023:
+user_name
+Kinoko    49
+よこくさ      16
+ぴーえす      16
+ひばはな      13
+たもと       13
+Name: count, dtype: int64
+
+Top 5 creators by post count in 2026:
+user_name
+クハ155            28
+Type R【音MAD】     15
+つーじゅん            13
+asdfghjkl68qq    11
+たもと              10
+Name: count, dtype: int64
+
+
+```
+
+添付ファイルは、ニコニコ動画の「大変な途中下車シリーズ（鉄道音MAD）」に関する月間ランキングデータ（**2023年度**：2022年12月〜2023年11月／計714作品、**2026年度**：2025年12月〜2026年11月／計472作品）および2026年度の月次集計表です。
+
+2023年度と2026年度を比較すると、**「全体の投稿数・総再生数の縮小」と「コミュニティのコア化（高エンゲージメント化）」が同時進行している**という明確な構造変化が見えてきます。
+
+---
+
+## 1. 2023年度 vs 2026年度：主要指標の比較
+
+| 指標 | 2023年度 (22/12–23/11) | 2026年度 (25/12–26/11) | 増減率 |
+| --- | --- | --- | --- |
+| **総作品数** | 714本 *(除外後 665本)* | 472本 | **-33.9%** *(-29.0%)* |
+| **ユニーク投稿者数** | 302人 | 188人 | **-37.8%** |
+| **再生数 合計** | 325,577回 | 166,654回 | **-48.8%** |
+| **再生数 中央値（全体）** | 209.0回 *(除外後 228.0回)* | 198.0回 | **-5.3%** *(-13.2%)* |
+| **再生数 中央値（月間上位20）** | 655.0回 | 406.5回 | **-37.9%** |
+| **再生数 最大値** | 14,775回 | 3,476回 | **-76.5%** |
+| **いいね数 中央値（全体）** | 9.0 | 12.0 | **+33.3%** |
+| **マイリス数 中央値（全体）** | 2.0 | 3.0 | **+50.0%** |
+| **スコア 中央値（全体）** | 779.5 | 907.5 | **+16.4%** |
+| **いいね率（合計ベース）** | 5.37% | 6.48% | **+1.11pt (+20.7%)** |
+| **マイリス率（合計ベース）** | 1.47% | 1.72% | **+0.25pt (+17.0%)** |
+| **コメント率（合計ベース）** | 2.18% | 1.87% | **-0.31pt (-14.2%)** |
+
+*※括弧内の「除外後」は、2023年4月に発生した特定投稿者（Kinoko氏）による1日49本の大量投稿を除いた実力値です。*
+
+### データから読み取れる4つの構造変化
+
+**① 規模の縮小と「メガヒット」の消失**
+総再生数は約半減（-48.8%）しました。特に上位層の落ち込みが大きく、3,000再生を超えるヒット作は2023年度の**13本**（最大14,775回：「【音MDM天】相方の立ち絵でシコってみた」など大型イベント発の作品）から、2026年度は**2本**（最大3,476回：「Es」、3,331回：「駅放送合作」）へと激減しています。月間上位20作品の再生数中央値も655回→406.5回（-37.9%）と大きく低下しました。
+
+**② 再生数減の裏で進む「コア化・高エンゲージメント化」**
+再生数が減った一方で、1作品あたりの**いいね数中央値（9→12）やマイリス数中央値（2→3）、スコア中央値（779.5→907.5）はむしろ上昇**しています。再生数50回以下の極小再生作品の割合が9.7%→4.9%に半減する一方、いいね率・マイリス率が大きく伸びており、「ライト層や外部流入が減った結果、熱心なコア視聴者・投稿者同士が高密度に評価し合うコミュニティへ濃縮した」と解釈できます。
+
+**③ 激しい新陳代謝と「継続組」の強さ**
+
+* **継続率と新規参入**：2023年度の投稿者302人のうち、2026年度も活動している「継続組」は**81人（継続率26.8%）**、離脱は221人（73.2%）です。一方、2026年度の投稿者188人のうち**107人（56.9%）が新規・復帰組**で、作品数の53.8%を生み出しています。
+* **再生力の格差**：2026年度において、継続組（投稿者シェア43.1%）が総再生数の58.5%（中央値283.0回 vs 新規167.5回）**および**月間上位20入賞数の56.7%（136/240枠）を占めており、世代交代は進みつつも実力派のベテランがランキング上位を牽引しています。
+
+**④ コンテンツ・タグトレンドのシフト**
+
+* **伸びている領域**：「音MAD」タグの付与率が65.0%→**90.0%**に標準化されたほか、**「音ゲーMAD」**（0.1%→9.5%、45本）、**「海外な途中下車シリーズ」**（5.2%→8.3%）、**「合作」系**（作品比率7.8%→11.4%、「合作単品」0.6%→3.6%）、**「途中下車古典派」**（0.4%→3.2%）が比率を伸ばしています。
+* **減少した領域**：「RED ZONE」（11.8%→5.1%）、「RED WINGリスペクトシリーズ」（9.8%→3.6%）※2023年4月の大量投稿の影響含む、「東方乗車録」（5.3%→3.6%）、「もっと乗車されるべき」（4.9%→1.9%）、「旅情MAD」（2.2%→0.6%）は減少傾向です。
+
+---
+
+## 2. 月別推移と季節性の傾向
+
+2026年度の月別再生数合計の推移を見ると、**1月（正月・冬休み）・4月（新年度・周年祭前後）・7月（夏休み前）・9〜10月（鉄道の日記念動画祭など）**に山があり、5月・11月に落ち込む波が見られます。なお、2023年度・2026年度ともに**11月だけ作品数が極端に少ない**（2311：21本、2611：24本）という共通点があります。
+
+---
+
+## 3. このデータからさらに実施できる分析
+
+現在のCSV項目（動画ID・順位・再生/コメント/マイリス/いいね・スコア・投稿日時・ジャンル・タグ・投稿者ID/名・動画時間※2023年のみ）を活用すると、以下のような深掘り分析が可能です。
+
+* **投稿タイミング分析**：投稿の「曜日」「時間帯（0時投稿、19〜21時など）」「月初 vs 月末」によって、再生数やランキング順位にどれほど差が出るかの検証。
+* **スコア算出式と評価バイアスの検証**：回帰分析上、スコアは両年度とも概ね `再生×1 ＋ コメント×約0.4 ＋ マイリス×50 ＋ いいね×50` の構造になっています。いいね・マイリスの重みが非常に大きいため、「再生数は少ないが高スコアの作品」と「再生数は多いが低スコアの作品」の特徴比較ができます。
+* **鉄道会社・路線・原曲別の人気マップ**：タグを正規化・分類することで、「JR各社 vs 私鉄 vs 三セク vs 海外鉄道」「東方 vs 音ゲー vs ボカロ」といったテーマ別のシェア変化と平均再生数を可視化できます。
+* **タグロック（★）と伸び率の関係（2026年度）**：2026年度データにはタグロックを示す `★` が含まれているため、タグ付けの丁寧さやロック数が再生数・検索流入に与える影響を分析できます。
+* **動画時間とエンゲージメントの関係（2023年度）**：2023年度には動画時間データがあるため、「短尺（1分未満）」「標準（1〜3分）」「合作などの長尺（5分以上）」ごとのコメント率・マイリス率の違いを調べられます。
+
+---
+
+## 4. より正確な分析のために必要な背景情報・追加データ
+
+数値の背後にある原因を正しく切り分けるため、以下の情報やデータがあると分析の精度が大きく高まります。
+
+1. **各月の集計基準日（データ取得タイミング）**
+* 毎月いつ時点の数値を取得しているか（例：「翌月1日一括取得」か「投稿から一定日数後」か）。月初投稿と月末投稿で集計期間に差がある場合、月末投稿ほど不利になるバイアスが生じます。特に2023年11月・2026年11月の作品数が少ない理由が「締め日の早さ」なのか「純粋な投稿減」なのかの切り分けに不可欠です。
+
+
+2. **抽出条件（検索クエリ）とデータ仕様の統一性**
+* 2023年度と2026年度で「どのタグ・条件で対象作品を抽出したか」に違いはないか。また、2026年度データには「動画時間」列が欠落しており、一部スコアにカンマ区切り文字列（例：`9,799`）が混在しています。
+
+
+3. **中間の2年間（2024年度・2025年度）のデータ**
+* 2023年度と2026年度の2時点比較だけでは、「3年かけて緩やかに減少しているのか」「2024年6月のニコニコ動画サイバー攻撃・長期サービス停止を境に段差的に減少し、現在は横ばい・回復基調なのか」が判別できません。
+
+
+4. **プラットフォーム全体のトレンド・外部要因**
+* ニコニコ動画全体のアクティブユーザー数や投稿数の推移と比較することで、「鉄道音MAD固有の減少」なのか「ニコニコ全体のトレンドに沿った動き（あるいはむしろ健闘しているのか）」を評価できます。YouTubeやX（旧Twitter）への投稿分散の状況も重要な文脈です。
+
+
+5. **コミュニティ内の主要イベント・レギュレーション情報**
+* 2023年9月の「音MDM天」のような外部大型イベントの有無、周年祭（16周年祭／19周年祭）や「鉄道の日記念動画祭」の開催期間・ルール変更、2023年4月の大量投稿の背景などが分かると、異常値と実力トレンドを正確に分離できます。
+
+
+
+もしよろしければ、次は「鉄道会社・原曲ジャンルのトレンド変化」**や**「投稿日時（曜日・時間帯・月初月末）と伸び率の関係」など、気になるテーマを深掘りしてみましょうか？
