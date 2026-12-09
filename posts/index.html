@@ -14,17 +14,7 @@ tailscale funnel --bg --tls-terminated-tcp=8443 \ tcp://127.0.0.1:13353 --tls-te
 Funnelで使える外部ポートは443、8443、10000のいずれかです。--bgを付けると再起動後も設定が維持されます。
 クライアント側の設定 参加者にはstunnelの実行ファイルと依存するファイル、公開CAの証明書バンドルを配布します。例えば次のようなフォルダー構成になります。
 SimutransClient\ ├─ &lt;simutransの実行ファイル> ├─ start.cmd ├─ start.ps1 └─ tls\ ├─ stunnel.exe ├─ stunnel.conf └─ ca-bundle.pem stunnel.conf [simutrans] client = yes accept = 127.0.0.1:13353 connect = ノード名.tailnet名.ts.net:443 verifyChain = yes CAfile = tls\ca-bundle.pem checkHost = ノード名.tailnet名.ts.net sni = ノード名.tailnet名.ts.net 各項目の役割は次のとおり。
-...</p></div><footer class=entry-footer><span title='2026-12-06 08:55:00 +0900 +0900'>2026年12月06日 08:55</span>&nbsp;·&nbsp;<span>Simutrans Advent Calendar 2026 6日目</span></footer><a class=entry-link aria-label="post link to ポート開放・独自ドメイン・VPNサーバー不要でNetSimutrans（速報版）" href=https://www.araduke.net/posts/261206/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>2026年の下車ランを3年前と比べてみよう</h2></header><div class=entry-content><p>この記事は畏れ多くも「大変な途中下車シリーズ Advent Calendar 2026」に参加しています。2日目はニコニコ動画の下車の話です。
-はじめに 月刊大変な途中下車シリーズランキング（以下、下車ラン）は、ニコニコ動画に投稿された「大変な途中下車シリーズ」タグの付いた作品を月ごとに集計したランキングです。2020年12月号から始まったそれは、これまで2度の代替わりと休止を経つつも2026年12月現在まで投稿が続けられています。
-本稿は1年間（前年の12月～当年の11月とする）ごとの下車ランの比較として、2022年12月～2023年11月と2025年12月～2026年11月の2期間（以下それぞれ2023年、2026年）を取り上げ、分析のような行為を試みたものとなっています。よろしければご覧ください。
-おことわり
-ランキングは機械的に作られたものです。上位だからすごい・下位だからすごくないといったことを主張するものではありません 再生数など各種数値は各ランキング集計時点（主に翌月頭）のものです。集計後に爆伸びしていても分析には出てきません 分析にあたり一部データを加工しています 比較分析 まずは、2023年と2026年のランキング全体を比べてみます。
-対象の作品数、すなわち各年に投稿された下車タグ付きの作品は、2023年の665本から2026年の472本へとおよそ3割減少しました。投稿者数も301人から188人と4割近い減少となっています。
-合計再生数の減少率は作品数のそれを上回っており、1作品あたりの再生数の平均も487.4回から353.1回へ低下しています。一方で再生数の中央値は228回から198回であり、減少は13.2％に留まっています。
-2023年 2026年 増減率 作品数 665 472 -29.0％ 投稿者数 301 188 -37.5％ 再生数 合計 324,147 166,654 -48.6％ 再生数 平均値 487.4 353.1 -27.6％ 再生数 中央値 228.0 198.0 -13.2％ 各月のランキング動画で取り上げているスコア上位20作品はどうでしょうか。
-2026年現在、毎月の投稿数が20本を割る月はまだないため240本同士の比較であるのに対し、1作品あたりの再生数の平均は1,035.3回から568.8回へとおよそ45％減少しています。
-2023年 2026年 増減率 再生数 合計（各月上位20） 248,474 136,522 -45.1％ 再生数 平均値（各月上位20） 1,035.3 568.8 -45.1％ 再生数 中央値（各月上位20） 655.0 406.5 -37.9％ また再生数で3,000回というラインを引くと、それを上回った作品は2023年の13本に比べ2026年は2本にまで落ち込んでいます。おおよそ翌月頭時点の再生数のため、もちろん2026年の作品でも現在はこのラインを上回っている作品がいくつかあります。しかしながら2023年は、投稿から集計までの約1か月間で3,000回再生を上回った作品がこれだけあったようです。
-...</p></div><footer class=entry-footer><span title='2026-12-02 00:04:32 +0900 +0900'>2026年12月02日 00:04</span>&nbsp;·&nbsp;<span>大変な途中下車シリーズ Advent Calendar 2026 2日目</span></footer><a class=entry-link aria-label="post link to 2026年の下車ランを3年前と比べてみよう" href=https://www.araduke.net/posts/261202/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>NSや周辺サービスをDockerで構築するときの備忘録</h2></header><div class=entry-content><p>この記事はSimutrans Advent Calendar 2025の17日目のものです。
+...</p></div><footer class=entry-footer><span title='2026-12-06 08:55:00 +0900 +0900'>2026年12月06日 08:55</span>&nbsp;·&nbsp;<span>Simutrans Advent Calendar 2026 6日目</span></footer><a class=entry-link aria-label="post link to ポート開放・独自ドメイン・VPNサーバー不要でNetSimutrans（速報版）" href=https://www.araduke.net/posts/261206/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>NSや周辺サービスをDockerで構築するときの備忘録</h2></header><div class=entry-content><p>この記事はSimutrans Advent Calendar 2025の17日目のものです。
 はじめに Netsimutrans（以下NS）はさまざまな方法で構築でき、この大遅刻記事が参加しているSimutrans Advent Calendar 2025に限ってもWindows環境×ポート開放、ポート開放不要、Linux環境（Extended）など、OS・Simutransの種類・インターネットへの公開方法の組み合わせがそれぞれ異なる構築方法が紹介されています。
 本稿ではLinuxでDockerを使い、ヘッドレスOTRP・Discord Bot・nginxを動かすことで、Simutrans World Monitorが使えてアドオン追加はDiscordサーバーにPakファイルを投げて更新はbatファイルを叩いて待っていれば済むNSの構築の仕方を話していきます。
 ヘッドレスなOTRPとアドオン追加・更新の自動化はそれぞれ詳しい記事がすでに存在するのですが、環境など細かいところが異なっているので改めて取り上げたいと思います。
@@ -34,7 +24,42 @@ SimutransClient\ ├─ &lt;simutransの実行ファイル> ├─ start.cmd ├
 なお、2.4GHzのWi-Fiでネットに繋げているために親が電子レンジを使うと通信が切れるのならルーターから有線で繋げられる位置にPCを移動し、雷雲が近づくと親がルーターのコンセントごと引っこ抜いてしまうのなら説得してやめてもらいましょう。
 居住形態によってこんな風に立ちはだかる大小の壁を乗り越えられなさそうであれば、以下の記事のようにVPSサーバーを借りてNSを立てることになります。
 この手順で参考になる記事 【令和最新版】「世界一快適なNS」を目指して【Simutrans Advent Calendar 2022】 - AhozuraNS Simutrans Laboratory アドカレ最終日の記事（おそらく）→　NS鯖をAWSで立てたらおいくら万円かかんねんアメカス守銭奴SP【Simutrans Advent Calendar 2025 | 25日目】 - Nain-simutransRoom 質問２　ポート開放はできますか？ ポート開放が可能ならもはや言うことはありませんが、セキュリティリスクを考えると13353番が有名なポート番号かどうかは置いておいて別の番号を開放し、参加者にはポート番号付きのサーバーアドレスを打ってもらう方がいいかもしれません。
-...</p></div><footer class=entry-footer><span title='2025-12-26 01:31:53 +0900 +0900'>2025年12月26日 01:31</span>&nbsp;·&nbsp;<span>Simutrans Advent Calendar 2025 17日目</span></footer><a class=entry-link aria-label="post link to NSや周辺サービスをDockerで構築するときの備忘録" href=https://www.araduke.net/posts/251217/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>2026年8月の創作</h2></header><div class=entry-content><p>5限には出たほうがいい、クリアブックの中には、URBAN</p></div><footer class=entry-footer><span title='2026-09-02 00:30:55 +0900 +0900'>2026年09月02日 00:30</span>&nbsp;·&nbsp;<span>ヅケまぐろ</span></footer><a class=entry-link aria-label="post link to 2026年8月の創作" href=https://www.araduke.net/posts/260902/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>自転車の修理に罪を見いだす</h2></header><div class=entry-content><p>違法行為を習慣にしてはいけないという話</p></div><footer class=entry-footer><span title='2026-05-31 01:11:24 +0900 +0900'>2026年05月31日 01:11</span>&nbsp;·&nbsp;<span>ヅケまぐろ</span></footer><a class=entry-link aria-label="post link to 自転車の修理に罪を見いだす" href=https://www.araduke.net/posts/260531/></a></article><footer class=page-footer><nav class=pagination><a class=next href=https://www.araduke.net/posts/page/2/>次へ&nbsp;&nbsp;»</a></nav></footer></main><footer class=footer><span>&copy; 2026 <a href=https://www.araduke.net/>漬けなくてもおいしい</a></span> ·
+...</p></div><footer class=entry-footer><span title='2025-12-26 01:31:53 +0900 +0900'>2025年12月26日 01:31</span>&nbsp;·&nbsp;<span>Simutrans Advent Calendar 2025 17日目</span></footer><a class=entry-link aria-label="post link to NSや周辺サービスをDockerで構築するときの備忘録" href=https://www.araduke.net/posts/251217/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>即売会スタッフ参加の味を覚えて</h2></header><div class=entry-content><p>この記事はぼすきー Advent Calendar 2026に参加しています。9日目です。
+今年は11月1日（日）に蒲田・大田区産業プラザPiOにて開催された大展示ホールの某即売会、12月6日（日）に福生・ポプルスガレージにて開催された某即売会にスタッフとして参加していました。
+今年参戦した即売会自体もその2つだけなのは一旦置いておくとして、これが私の寿司生1回目・2回目の即売会スタッフ参加であることは書き添えておきたいところです。
+6月の所沢？知らない子ですね……。
+なぜ即売会のスタッフ参加をする気になったのか、みたいな身の上話は長くなるうえにしょーもないので、本稿でははじめに2日間を簡単に振り返ったうえ、スタッフ参加のメリットとその方法を私なりに紹介することとします。
+11/01 東京・蒲田 生まれて初めて参戦した即売会は2025年2月1日の蒲田で、2回目がこの日かつ再びの蒲田でした。
+日曜の朝6時にアパートを出るのは社会人1年目にとって拷問そのものでしたが、見知った顔ばかりの職場でぬくぬくしていた私にとって、知らない人に囲まれる体験はそれなりに貴重だったのかもしれません。
+ほどなくして、同じ部署の担当の人の顔と名前を覚えられる余裕もなく会場設営が始まりましたが、意外にもヒラのスタッフは誰とも分からないのに軽率に呼ばれるし、誰とも分からないのに軽率に話しかけても突っぱねられずに対応してもらえました。ボランティアって案外そういうものかもしれないです。
+そうしてでかい机の塊や椅子の塊を運んで並べたりしているうちに、一つ気付いたことがありました。
+声をかけられて、あるいは自身で必要そうだと思ったことを素早く、かつ注意深く行うと、たいてい喜ばれることに。
+大学時代はボランティアサークル所属でもないのに自ら応募して献身に明け暮れていました。ゆえにこの手の労を厭う気なんてまるで無かったうえ、むしろそれが自己顕示欲の発露に結び付いてしまっているのです。
+そんな目立ちたがりやで厚顔無恥な私が暴れ散らかした結果即売会は大変なことになってしまったのですが、それが表に出ていないのは偏に周囲のスタッフの皆様方の優しさのおかげに拠るものがありました。
+12/06 東京・福生 頑張ったら喜んでもらえると気付いてしまったからにはもはや留まることを知りません。平日の労働では満足に満たせない欲求を味わいに、およそ1か月後には福生に赴いていました。
+こちらでも受動・自動問わず積極的に動こうと躍起になっていました。
+そのために次第に私の正常な人間という化けの皮が剥がれていき、その言動を見聞きするだけでも悍ましい自己顕示欲モンスターの片鱗が露わになっていきます。
+まっとうな人の道を外れそうになったり上映動画に精神を破壊されたりしつつも、おおむねスタッフ業務を遂行できていたと思います。多分
+独断と偏見によるスタッフ参加のメリット ということでかなり変、もっとまともな言葉を据え付けると外れ値な奴がスタッフ参加してみたお話でした。
+こういう目的でスタッフ参加、ひいては即売会に参戦する種類の人間も存在するのだということを、どうかご理解ください。……というのは言い過ぎにしても、いろいろな人の役に立てるという点は結構おすすめできるのではないでしょうか。
+一緒に参加するスタッフの人たちをはじめ、サークル参加や一般参加の人たちに何かしらの形で関わることができます。
+もともと即売会というものに積極的に参加していなかったのもあって、合成音声界隈のキャラクターの創作が物理で繰り広げられる場に身を置くこと自体、何だかエネルギーを貰えるような気もするのです。
+スタッフ募集を見つけるには ここまで読まれた方で新たに即売会のスタッフ参加を志そうと思った人はいないと思いますが、せっかくなので自分なりのスタッフ募集の見つけ方を紹介したいと思います。
+おすすめはボイベまとめなどで気になる即売会を見つけておき、定期的にスタッフ募集をしていないか検索することです。
+ぼすきー内で探すなら「スタッフ」をキーワードにアンテナを立てるのも手です。ぼすきーにアカウントのある即売会なら募集の案内が直接流れてくるかもですし、そうでなくても有益な情報を得られるかもしれません。
+おわりに 拙い文章でしたが、ここまでお付き合いいただきありがとうございました。
+即売会スタッフ、こういう考え方をする人もいるんだなぁって感じに受け取ってもらえたら幸いです。
+最後になりますが、11/01・12/06に現地でお会いした皆様方に感謝申し上げるとともに、担当日をオーバーした投稿になってしまったことをお詫びいたします。</p></div><footer class=entry-footer><span title='2026-12-08 23:46:24 +0900 +0900'>2026年12月08日 23:46</span>&nbsp;·&nbsp;<span>ぼすきー Advent Calendar 2026 9日目</span></footer><a class=entry-link aria-label="post link to 即売会スタッフ参加の味を覚えて" href=https://www.araduke.net/posts/261209/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>2026年の下車ランを3年前と比べてみよう</h2></header><div class=entry-content><p>この記事は畏れ多くも「大変な途中下車シリーズ Advent Calendar 2026」に参加しています。2日目はニコニコ動画の下車の話です。
+はじめに 月刊大変な途中下車シリーズランキング（以下、下車ラン）は、ニコニコ動画に投稿された「大変な途中下車シリーズ」タグの付いた作品を月ごとに集計したランキングです。2020年12月号から始まったそれは、これまで2度の代替わりと休止を経つつも2026年12月現在まで投稿が続けられています。
+本稿は1年間（前年の12月～当年の11月とする）ごとの下車ランの比較として、2022年12月～2023年11月と2025年12月～2026年11月の2期間（以下それぞれ2023年、2026年）を取り上げ、分析のような行為を試みたものとなっています。よろしければご覧ください。
+おことわり
+ランキングは機械的に作られたものです。上位だからすごい・下位だからすごくないといったことを主張するものではありません 再生数など各種数値は各ランキング集計時点（主に翌月頭）のものです。集計後に爆伸びしていても分析には出てきません 分析にあたり一部データを加工しています 比較分析 まずは、2023年と2026年のランキング全体を比べてみます。
+対象の作品数、すなわち各年に投稿された下車タグ付きの作品は、2023年の665本から2026年の472本へとおよそ3割減少しました。投稿者数も301人から188人と4割近い減少となっています。
+合計再生数の減少率は作品数のそれを上回っており、1作品あたりの再生数の平均も487.4回から353.1回へ低下しています。一方で再生数の中央値は228回から198回であり、減少は13.2％に留まっています。
+2023年 2026年 増減率 作品数 665 472 -29.0％ 投稿者数 301 188 -37.5％ 再生数 合計 324,147 166,654 -48.6％ 再生数 平均値 487.4 353.1 -27.6％ 再生数 中央値 228.0 198.0 -13.2％ 各月のランキング動画で取り上げているスコア上位20作品はどうでしょうか。
+2026年現在、毎月の投稿数が20本を割る月はまだないため240本同士の比較であるのに対し、1作品あたりの再生数の平均は1,035.3回から568.8回へとおよそ45％減少しています。
+2023年 2026年 増減率 再生数 合計（各月上位20） 248,474 136,522 -45.1％ 再生数 平均値（各月上位20） 1,035.3 568.8 -45.1％ 再生数 中央値（各月上位20） 655.0 406.5 -37.9％ また再生数で3,000回というラインを引くと、それを上回った作品は2023年の13本に比べ2026年は2本にまで落ち込んでいます。おおよそ翌月頭時点の再生数のため、もちろん2026年の作品でも現在はこのラインを上回っている作品がいくつかあります。しかしながら2023年は、投稿から集計までの約1か月間で3,000回再生を上回った作品がこれだけあったようです。
+...</p></div><footer class=entry-footer><span title='2026-12-02 00:04:32 +0900 +0900'>2026年12月02日 00:04</span>&nbsp;·&nbsp;<span>大変な途中下車シリーズ Advent Calendar 2026 2日目</span></footer><a class=entry-link aria-label="post link to 2026年の下車ランを3年前と比べてみよう" href=https://www.araduke.net/posts/261202/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>2026年8月の創作</h2></header><div class=entry-content><p>5限には出たほうがいい、クリアブックの中には、URBAN</p></div><footer class=entry-footer><span title='2026-09-02 00:30:55 +0900 +0900'>2026年09月02日 00:30</span>&nbsp;·&nbsp;<span>ヅケまぐろ</span></footer><a class=entry-link aria-label="post link to 2026年8月の創作" href=https://www.araduke.net/posts/260902/></a></article><footer class=page-footer><nav class=pagination><a class=next href=https://www.araduke.net/posts/page/2/>次へ&nbsp;&nbsp;»</a></nav></footer></main><footer class=footer><span>&copy; 2026 <a href=https://www.araduke.net/>漬けなくてもおいしい</a></span> ·
 <span>Powered by
 <a href=https://gohugo.io/ rel="noopener noreferrer" target=_blank>Hugo</a> &
 <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top aria-label="go to top" title="Go to Top (Alt + G)" class=top-link id=top-link accesskey=g><svg viewBox="0 0 12 6" fill="currentColor"><path d="M12 6H0l6-6z"/></svg>

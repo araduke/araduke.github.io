@@ -9,9 +9,9 @@
       <url>https://www.araduke.net/maguro.png</url>
       <link>https://www.araduke.net/maguro.png</link>
     </image>
-    <generator>Hugo -- 0.171.1</generator>
+    <generator>Hugo -- 0.172.0</generator>
     <language>ja</language>
-    <lastBuildDate>Sun, 06 Dec 2026 08:55:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 23:46:24 +0900</lastBuildDate>
     <atom:link href="https://www.araduke.net/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>ポート開放・独自ドメイン・VPNサーバー不要でNetSimutrans（速報版）</title>
@@ -77,6 +77,62 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;na&#34;&gt;checkHost&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s&#34;&gt;ノード名.tailnet名.ts.net&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;na&#34;&gt;sni&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s&#34;&gt;ノード名.tailnet名.ts.net&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;各項目の役割は次のとおり。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>NSや周辺サービスをDockerで構築するときの備忘録</title>
+      <link>https://www.araduke.net/posts/251217/</link>
+      <pubDate>Fri, 26 Dec 2025 01:31:53 +0900</pubDate>
+      <guid>https://www.araduke.net/posts/251217/</guid>
+      <description>あるいはどんなネット環境の人でもNSを立てることができる最強のフローチャート</description>
+    </item>
+    <item>
+      <title>即売会スタッフ参加の味を覚えて</title>
+      <link>https://www.araduke.net/posts/261209/</link>
+      <pubDate>Tue, 08 Dec 2026 23:46:24 +0900</pubDate>
+      <guid>https://www.araduke.net/posts/261209/</guid>
+      <description>&lt;p&gt;この記事は&lt;a href=&#34;https://adventar.org/calendars/12726&#34;&gt;ぼすきー Advent Calendar 2026&lt;/a&gt;に参加しています。9日目です。&lt;/p&gt;
+&lt;div class=&#34;iframe-wrapper&#34; style=&#34;margin: 1rem 0; text-align: center;&#34;&gt;
+    &lt;iframe 
+        src=&#34;https://adventar.org/calendars/12726/embed&#34; 
+        width=&#34;100%&#34; 
+        height=&#34;362&#34; 
+        title=&#34;External Content&#34;
+        style=&#34;border: 0; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);&#34; 
+        allowfullscreen 
+        loading=&#34;lazy&#34;
+        referrerpolicy=&#34;no-referrer-when-downgrade&#34;&gt;
+    &lt;/iframe&gt;
+&lt;/div&gt;
+&lt;p&gt;今年は11月1日（日）に蒲田・大田区産業プラザPiOにて開催された大展示ホールの某即売会、12月6日（日）に福生・ポプルスガレージにて開催された某即売会にスタッフとして参加していました。&lt;/p&gt;
+&lt;p&gt;今年参戦した即売会自体もその2つだけなのは一旦置いておくとして、これが私の寿司生1回目・2回目の即売会スタッフ参加であることは書き添えておきたいところです。&lt;br&gt;
+&lt;del&gt;6月の所沢？知らない子ですね……。&lt;/del&gt;&lt;/p&gt;
+&lt;p&gt;なぜ即売会のスタッフ参加をする気になったのか、みたいな身の上話は長くなるうえにしょーもないので、本稿でははじめに2日間を簡単に振り返ったうえ、スタッフ参加のメリットとその方法を私なりに紹介することとします。&lt;/p&gt;
+&lt;h2 id=&#34;1101-東京蒲田&#34;&gt;11/01 東京・蒲田&lt;/h2&gt;
+&lt;p&gt;生まれて初めて参戦した即売会は2025年2月1日の蒲田で、2回目がこの日かつ再びの蒲田でした。&lt;br&gt;
+日曜の朝6時にアパートを出るのは社会人1年目にとって拷問そのものでしたが、見知った顔ばかりの職場でぬくぬくしていた私にとって、知らない人に囲まれる体験はそれなりに貴重だったのかもしれません。&lt;/p&gt;
+&lt;p&gt;ほどなくして、同じ部署の担当の人の顔と名前を覚えられる余裕もなく会場設営が始まりましたが、意外にもヒラのスタッフは誰とも分からないのに軽率に呼ばれるし、誰とも分からないのに軽率に話しかけても突っぱねられずに対応してもらえました。ボランティアって案外そういうものかもしれないです。&lt;/p&gt;
+&lt;p&gt;そうしてでかい机の塊や椅子の塊を運んで並べたりしているうちに、一つ気付いたことがありました。&lt;br&gt;
+声をかけられて、あるいは自身で必要そうだと思ったことを素早く、かつ注意深く行うと、たいてい喜ばれることに。&lt;/p&gt;
+&lt;p&gt;大学時代はボランティアサークル所属でもないのに自ら応募して献身に明け暮れていました。ゆえにこの手の労を厭う気なんてまるで無かったうえ、むしろそれが自己顕示欲の発露に結び付いてしまっているのです。&lt;/p&gt;
+&lt;p&gt;そんな目立ちたがりやで厚顔無恥な私が暴れ散らかした結果即売会は大変なことになってしまったのですが、それが表に出ていないのは偏に周囲のスタッフの皆様方の優しさのおかげに拠るものがありました。&lt;/p&gt;
+&lt;h2 id=&#34;1206-東京福生&#34;&gt;12/06 東京・福生&lt;/h2&gt;
+&lt;p&gt;頑張ったら喜んでもらえると気付いてしまったからにはもはや留まることを知りません。平日の労働では満足に満たせない欲求を味わいに、およそ1か月後には福生に赴いていました。&lt;/p&gt;
+&lt;p&gt;こちらでも受動・自動問わず積極的に動こうと躍起になっていました。&lt;br&gt;
+そのために次第に私の正常な人間という化けの皮が剥がれていき、その言動を見聞きするだけでも悍ましい自己顕示欲モンスターの片鱗が露わになっていきます。&lt;/p&gt;
+&lt;p&gt;まっとうな人の道を外れそうになったり上映動画に精神を破壊されたりしつつも、おおむねスタッフ業務を遂行できていたと思います。多分&lt;/p&gt;
+&lt;h2 id=&#34;独断と偏見によるスタッフ参加のメリット&#34;&gt;独断と偏見によるスタッフ参加のメリット&lt;/h2&gt;
+&lt;p&gt;ということでかなり変、もっとまともな言葉を据え付けると外れ値な奴がスタッフ参加してみたお話でした。&lt;/p&gt;
+&lt;p&gt;こういう目的でスタッフ参加、ひいては即売会に参戦する種類の人間も存在するのだということを、どうかご理解ください。……というのは言い過ぎにしても、いろいろな人の役に立てるという点は結構おすすめできるのではないでしょうか。&lt;/p&gt;
+&lt;p&gt;一緒に参加するスタッフの人たちをはじめ、サークル参加や一般参加の人たちに何かしらの形で関わることができます。&lt;/p&gt;
+&lt;p&gt;もともと即売会というものに積極的に参加していなかったのもあって、合成音声界隈のキャラクターの創作が物理で繰り広げられる場に身を置くこと自体、何だかエネルギーを貰えるような気もするのです。&lt;/p&gt;
+&lt;h2 id=&#34;スタッフ募集を見つけるには&#34;&gt;スタッフ募集を見つけるには&lt;/h2&gt;
+&lt;p&gt;ここまで読まれた方で新たに即売会のスタッフ参加を志そうと思った人はいないと思いますが、せっかくなので自分なりのスタッフ募集の見つけ方を紹介したいと思います。&lt;/p&gt;
+&lt;p&gt;おすすめは&lt;a href=&#34;https://vo.nrsy.jp/&#34;&gt;ボイベまとめ&lt;/a&gt;などで気になる即売会を見つけておき、定期的にスタッフ募集をしていないか検索することです。&lt;br&gt;
+ぼすきー内で探すなら「スタッフ」をキーワードにアンテナを立てるのも手です。ぼすきーにアカウントのある即売会なら募集の案内が直接流れてくるかもですし、そうでなくても有益な情報を得られるかもしれません。&lt;/p&gt;
+&lt;h2 id=&#34;おわりに&#34;&gt;おわりに&lt;/h2&gt;
+&lt;p&gt;拙い文章でしたが、ここまでお付き合いいただきありがとうございました。&lt;/p&gt;
+&lt;p&gt;即売会スタッフ、こういう考え方をする人もいるんだなぁって感じに受け取ってもらえたら幸いです。&lt;/p&gt;
+&lt;p&gt;最後になりますが、11/01・12/06に現地でお会いした皆様方に感謝申し上げるとともに、担当日をオーバーした投稿になってしまったことをお詫びいたします。&lt;/p&gt;</description>
     </item>
     <item>
       <title>2026年の下車ランを3年前と比べてみよう</title>
@@ -185,13 +241,6 @@
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;また再生数で3,000回というラインを引くと、それを上回った作品は2023年の13本に比べ2026年は2本にまで落ち込んでいます。おおよそ翌月頭時点の再生数のため、もちろん2026年の作品でも現在はこのラインを上回っている作品がいくつかあります。しかしながら2023年は、投稿から集計までの約1か月間で3,000回再生を上回った作品がこれだけあったようです。&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>NSや周辺サービスをDockerで構築するときの備忘録</title>
-      <link>https://www.araduke.net/posts/251217/</link>
-      <pubDate>Fri, 26 Dec 2025 01:31:53 +0900</pubDate>
-      <guid>https://www.araduke.net/posts/251217/</guid>
-      <description>あるいはどんなネット環境の人でもNSを立てることができる最強のフローチャート</description>
     </item>
     <item>
       <title>2026年8月の創作</title>
